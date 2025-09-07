@@ -5,7 +5,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "author": "Dil Bhardwaj",
   "license": "ISC",
@@ -13,5 +14,9 @@
     "axios": "^1.11.0",
     "express": "^5.1.0",
     "node": "^20.19.5"
+  },
+  "engines": {
+    "node": "18.x"
   }
+
 }
