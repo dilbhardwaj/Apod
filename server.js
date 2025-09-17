@@ -14,15 +14,18 @@ const NASA_API = "https://api.nasa.gov/planetary/apod";
 
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/api/apod", async (req, res) => {
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
+app.get("/", async (req, res) => {
   try {
     const today = new Date().toISOString().split("T")[0];
     const { data } = await axios.get(NASA_API, {
       params: { api_key: NASA_KEY, date: today }
     });
-    res.json(data);
+    res.render("index",{apod:data});
   } catch (err) {
-    console.error(err);
+    console.error("❌ NASA API Error:", err.response?.data || err.message);
     res.status(500).json({ error: "Failed to fetch APOD" });
   }
 });
